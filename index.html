@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6f1">
+    <title>PLUSH — маленькое пространство для мыслей</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <section id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <a class="brand auth-brand" href="/">
+                <span class="brand-icon">p.</span>
+                <span>PLUSH</span>
+            </a>
+            <p class="eyebrow">A LITTLE SPACE TO SHARE</p>
+            <h1 id="auth-title">Твои мысли.<br>Твоё пространство.</h1>
+            <p class="auth-description">Делись моментами, находи единомышленников и оставайся на связи.</p>
+
+            <form id="auth-form">
+                <div id="name-field" class="field hidden">
+                    <label for="auth-name">Как тебя зовут?</label>
+                    <input id="auth-name" maxlength="40" placeholder="Твоё имя">
+                </div>
+                <div id="username-field" class="field hidden">
+                    <label for="auth-username">Придумай логин</label>
+                    <input id="auth-username" maxlength="20" placeholder="например, plush_user">
+                </div>
+                <div class="field">
+                    <label for="auth-email">Email</label>
+                    <input id="auth-email" type="email" required autocomplete="email" placeholder="hello@example.com">
+                </div>
+                <div class="field">
+                    <label for="auth-password">Пароль</label>
+                    <input id="auth-password" type="password" required minlength="8" autocomplete="current-password" placeholder="Минимум 8 символов">
+                </div>
+                <button class="btn btn-primary btn-wide" id="auth-submit">Войти</button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="auth-switch-text">Впервые здесь?</span>
+                <button class="text-button" id="auth-toggle">Создать аккаунт</button>
+            </p>
+            <p class="auth-note">PLUSH © 2026 · Твоё место в сети</p>
+        </div>
+    </section>
+
+    <div id="app-screen" class="app hidden">
+        <header class="topbar">
+            <a href="#" class="brand" data-action="home">
+                <span class="brand-icon">p.</span>
+                <span>PLUSH</span>
+            </a>
+            <div class="topbar-right">
+                <span id="header-user" class="header-user"></span>
+                <button class="avatar avatar-small" id="header-avatar" data-action="my-profile">P</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <button class="nav-link active" data-action="home"><span>⌂</span> Лента</button>
+                <button class="nav-link" data-action="search"><span>⌕</span> Поиск</button>
+                <button class="nav-link" data-action="my-profile"><span>◎</span> Мой профиль</button>
+                <div class="sidebar-bottom">
+                    <div class="sidebar-user"
+                    data-action="my-profile"
+                    role="button"
+                    tabindex="0">
+                        <div class="avatar" id="sidebar-avatar">P</div>
+                        <div class="sidebar-user-info">
+                            <strong id="sidebar-name">Пользователь</strong>
+                            <small id="sidebar-username">@user</small>
+                        </div>
+                    </div>
+                    <button class="nav-link" id="admin-link" data-action="admin" hidden><span>⚙</span> Администрирование</button>
+                    <button class="nav-link logout-link" data-action="logout"><span>↗</span> Выйти</button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <section id="feed-view">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">ТВОЯ ЛЕНТА</p>
+                            <h1>Что нового?</h1>
+                        </div>
+                        <span class="heading-decoration">✳</span>
+                    </div>
+
+                    <form id="post-form" class="composer">
+                        <div class="avatar" id="composer-avatar">P</div>
+                        <div class="composer-main">
+                            <textarea id="post-content" maxlength="500" rows="3" placeholder="О чём думаешь сегодня?"></textarea>
+                            <div class="composer-footer">
+                                <span id="post-counter">0 / 500</span>
+                                <button class="btn btn-primary" type="submit">Опубликовать ↗</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="feed-toolbar">
+                        <h2>Последние публикации</h2>
+                        <input id="feed-search" class="search-input" placeholder="Поиск по ленте...">
+                    </div>
+                    <div id="feed" class="feed"></div>
+                    <button id="load-more" class="btn btn-outline btn-wide hidden">Показать ещё</button>
+                </section>
+
+                <section id="profile-view" class="hidden">
+                    <button class="back-button" data-action="home">← Назад к ленте</button>
+                    <div id="profile-content"></div>
+                </section>
+
+                <section id="search-view" class="hidden">
+                    <div class="page-heading">
+                        <div><p class="eyebrow">СООБЩЕСТВО</p><h1>Найти людей</h1></div>
+                    </div>
+                    <input id="people-search" class="search-input search-large" placeholder="Имя или логин...">
+                    <div id="people-results" class="people-results"></div>
+                </section>
+
+                <section id="admin-view" class="hidden">
+                    <div class="page-heading">
+                        <div><p class="eyebrow">УПРАВЛЕНИЕ</p><h1>Администрирование</h1></div>
+                    </div>
+                    <div id="admin-content"></div>
+                </section>
+            </main>
+
+            <aside class="rightbar">
+                <div class="side-card welcome-card"
+     data-action="create-post"
+     role="button"
+     tabindex="0">
+                    <span class="side-illustration">☁</span>
+                    <p class="eyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</p>
+                    <h3>Здесь есть место твоим мыслям.</h3>
+                    <p>Делись тем, что важно именно тебе.</p>
+                </div>
+                <div class="side-card">
+                    <p class="eyebrow">О ПРОЕКТЕ</p>
+                    <h3>PLUSH — маленький мир больших мыслей.</h3>
+                    <p class="muted">Общайся, вдохновляйся и находи близких по духу людей.</p>
+                </div>
+                <p class="footer-note">PLUSH © 2026<br>Made with care.</p>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>
